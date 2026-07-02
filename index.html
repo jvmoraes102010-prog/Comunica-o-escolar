@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesquisa de Comunicação Escolar</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #fff;
+    margin: 20px;
+}
+
+.container{
+    max-width: 900px;
+    margin: auto;
+}
+
+h1,h2{
+    text-align:center;
+}
+
+.formulario{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:20px;
+    margin-top:20px;
+}
+
+.pergunta{
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Pesquisa sobre Comunicação Escolar</h1>
+
+<div class="pergunta">
+<label><strong>Você é:</strong></label><br><br>
+
+<input type="radio" name="tipo" onclick="mostrarFormulario('aluno')">
+Aluno(a)
+
+<input type="radio" name="tipo" onclick="mostrarFormulario('professor')">
+Professor(a)
+</div>
+
+<!-- ALUNOS -->
+
+<div id="aluno" class="formulario" style="display:none;">
+<h2>Questionário dos Alunos</h2>
+
+<div class="pergunta">
+<p>1. Como você avalia a comunicação no ambiente escolar?</p>
+<select>
+<option>Excelente</option>
+<option>Boa</option>
+<option>Regular</option>
+<option>Ruim</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>2. Você costuma procurar os professores quando tem dúvidas?</p>
+<select>
+<option>Sempre</option>
+<option>Às vezes</option>
+<option>Raramente</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>3. Você acredita que o respeito facilita a comunicação entre professores e alunos?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Talvez</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>4. Você costuma mostrar interesse em conversar sobre suas dificuldades?</p>
+<select>
+<option>Sempre</option>
+<option>Às vezes</option>
+<option>Raramente</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>5. Você acredita que uma boa comunicação evita conflitos?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Talvez</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>6. Você acredita que os alunos escutam atentamente as orientações dadas em sala?</p>
+<select>
+<option>Sempre</option>
+<option>Frequentemente</option>
+<option>Às vezes</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>7. Você acredita que a empatia é essencial para uma boa comunicação?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Talvez</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>8. Você incentiva um diálogo respeitoso em sala de aula?</p>
+<select>
+<option>Sempre</option>
+<option>Às vezes</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>9. Você considera ouvir a opinião dos alunos importante?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Em parte</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>10. De modo geral, o ambiente escolar promove a comunicação assertiva?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Parcialmente</option>
+</select>
+</div>
+
+<button onclick="enviar()">Enviar Respostas</button>
+
+</div>
+
+<!-- PROFESSORES -->
+
+<div id="professor" class="formulario" style="display:none;">
+<h2>Questionário dos Professores</h2>
+
+<div class="pergunta">
+<p>1. Como você avalia a comunicação no ambiente escolar?</p>
+<select>
+<option>Excelente</option>
+<option>Boa</option>
+<option>Regular</option>
+<option>Ruim</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>2. Os alunos procuram você para solucionar dúvidas?</p>
+<select>
+<option>Sempre</option>
+<option>Às vezes</option>
+<option>Raramente</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>3. Você acredita que o respeito facilita a comunicação entre professores e alunos?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Talvez</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>4. Você costuma dar espaço para que os alunos expressem dificuldades?</p>
+<select>
+<option>Sempre</option>
+<option>Às vezes</option>
+<option>Raramente</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>5. Você acredita que uma boa comunicação evita conflitos?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Talvez</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>6. Você acha que os alunos respeitam os momentos de diálogo em sala?</p>
+<select>
+<option>Sempre</option>
+<option>Frequentemente</option>
+<option>Às vezes</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>7. Você acredita que a empatia é essencial para uma boa comunicação?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Talvez</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>8. Você incentiva um diálogo respeitoso em sala de aula?</p>
+<select>
+<option>Sempre</option>
+<option>Às vezes</option>
+<option>Nunca</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>9. Você considera ouvir a opinião dos alunos importante?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Em parte</option>
+</select>
+</div>
+
+<div class="pergunta">
+<p>10. De modo geral, o ambiente escolar promove a comunicação assertiva?</p>
+<select>
+<option>Sim</option>
+<option>Não</option>
+<option>Parcialmente</option>
+</select>
+</div>
+
+<button onclick="enviar()">Enviar Respostas</button>
+
+</div>
+
+</div>
+
+<script>
+function mostrarFormulario(tipo){
+    document.getElementById("aluno").style.display = "none";
+    document.getElementById("professor").style.display = "none";
+
+    document.getElementById(tipo).style.display = "block";
+}
+
+function enviar(){
+    alert("Respostas enviadas com sucesso!");
+}
+</script>
+
+</body>
+</html>
